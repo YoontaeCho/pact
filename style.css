@@ -109,21 +109,22 @@ h1 span {
 
 main, footer { width: min(92%, 66rem); margin-inline: auto; }
 .credit {
-  margin: 2rem auto 0;
+  margin: 1.75rem auto 0;
   text-align: center;
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--ink);
+  line-height: 1.45;
 }
-.credit span {
-  border-left: 1px solid #c8cdd3;
-  margin-left: .7rem;
-  padding-left: 1rem;
-  font-size: 1rem;
-  font-weight: 420;
-  color: var(--muted);
-  white-space: nowrap;
+.authors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25rem clamp(1rem, 4vw, 2rem);
+  font-size: clamp(1.05rem, 3vw, 1.25rem);
+  font-weight: 580;
 }
+.authors a { white-space: nowrap; }
+.authors sup { margin-left: .08em; font-size: .75em; line-height: 0; }
+.credit .affiliation { margin-top: .45rem; font-size: 1.05rem; font-weight: 540; color: var(--ink); }
+#equal-contribution { margin-top: .2rem; font-size: .875rem; color: var(--muted); }
 section { margin-top: var(--section-space); scroll-margin-top: 2rem; }
 .summary { margin-top: clamp(2.2rem, 4vw, 3.55rem); }
 #pipeline { margin: clamp(1.6rem, 3vw, 2.3rem) auto 0; scroll-margin-top: 2rem; }
@@ -335,6 +336,7 @@ section { scroll-margin-top: 3.2rem; }
 
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-top: 1.2rem; }
 .links > * { border-radius: 99px; padding: .45rem 1.15rem; font-size: .96rem; font-weight: 560; background: var(--pact-ink); color: white; }
+.links button:disabled { background: #eef1f4; color: var(--muted); cursor: default; }
 .links a:hover { text-decoration: none; background: #00524a; }
 
 .demo-ink { color: #b4540f; } .new-ink { color: #2f6cb3; }
@@ -435,9 +437,17 @@ main > .dark { --bg: #0e141b; max-width: none; }
   .heat .cells span { aspect-ratio: 1.25; }
 }
 @media (max-width: 520px) {
+  .authors { font-size: clamp(1rem, 4.1vw, 1.05rem); column-gap: .75rem; }
+  .links { gap: .45rem; }
+  .links > * { font-size: .85rem; padding: .55rem clamp(.45rem, 10vw - 2rem, 1rem); }
   .curves { grid-template-columns: 1fr; gap: 1.2rem; }
   .scores :is(th, td) { padding-inline: .16rem; }
   .scores thead th { font-size: .73rem; }
+}
+@media (max-width: 385px) {
+  .links { display: grid; grid-template-columns: auto auto; }
+  .links button { grid-column: 1 / -1; justify-self: center; }
+  .links > * { padding-inline: 1rem; }
 }
 @media (max-width: 360px) {
   .menu > div { padding-inline: 2.5%; gap: .375rem; font-size: .8rem; }
