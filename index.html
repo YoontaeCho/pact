@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Anonymous Authors">
+  <meta name="description" content="PACT bootstraps a few demonstrations into whole-body reference motions for training humanoid robots to cross hurdles, traverse windows and climb ladders.">
+  <title>PACT — Learning Perceptive Humanoid Traversal through Contact and Path Composition</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PACT: Learning Perceptive Humanoid Traversal through Contact and Path Composition">
+  <meta property="og:description" content="PACT bootstraps a few demonstrations into whole-body reference motions for many new scenes.">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a href="#summary" class="skip">Skip the panorama</a>
+  <header id="top">
+    <video id="panorama" poster="assets/hero.jpg" width="1920" height="1080"
+           playsinline muted loop preload="none" aria-label="Composite panorama of three separate Unitree G1 trials at normal speed. The G1 steps through a window, crosses hurdles and climbs a ladder.">
+      <source media="(max-width: 740px)" src="assets/mobile/hero.mp4" type="video/mp4">
+      <source src="assets/hero.mp4" type="video/mp4">
+    </video>
+    <h1>
+      <strong>PACT</strong>
+      <span>Learning Perceptive Humanoid Traversal<br>through Contact and Path Composition</span>
+    </h1>
+    <p class="tagline">From a few demonstrations to motions for many new scenes</p>
+    <div class="panorama-caption">
+      <span>Three trials composited at 1× <span class="separator">·</span> <span class="edit-note">Operators and gantry removed</span></span>
+      <button id="playback" type="button" aria-label="Play panorama" aria-controls="panorama" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="play" d="M6 4.3a1 1 0 0 1 1.5-.9l13 7.7a1 1 0 0 1 0 1.8l-13 7.7a1 1 0 0 1-1.5-.9z"/>
+          <path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu" role="navigation" aria-label="Sections"><div>
+    <a class="home" href="#top">PACT</a><a href="#bootstrapping">Bootstrapping</a><a href="#method">Method</a><a href="#experiments">Real robot</a><a href="#results">Results</a><a href="#video">Video</a>
+  </div></div>
+
+  <main>
+    <p class="credit">Anonymous Authors <span>Huge Lab</span></p>
+    <div class="links">
+      <a href="#video">Video (3:00)</a>
+      <a href="#experiments">Real robot</a>
+    </div>
+
+    <section id="summary" class="summary">
+      <p>Recording a new demonstration for every scene is costly. <b>Path and Contact for Traversal (PACT)</b> turns a few demonstrations into reference motions for many new scenes. Given a scene with labeled parts, PACT combines short contact sequences from the demonstrations, predicts paths between contacts and solves for the whole-body motion. Policies trained on these references can traverse new scenes, even when they need more contacts than any demonstration.</p>
+    </section>
+
+    <section id="bootstrapping">
+      <h2>Bootstrapping motions for new scenes</h2>
+      <p>Each row starts with one demonstration in <b class="demo-ink">orange</b>. The <b class="new-ink">blue</b> scenes show reference motions that PACT generates.</p>
+      <div class="boot">
+        <figure class="boot-row">
+          <figcaption><b>Ladders</b><span>New rail shapes, slopes and rung spacings</span></figcaption>
+          <video data-preview  poster="assets/ladder-references.jpg" width="1964" height="480" playsinline muted loop controls preload="none" aria-label="One ladder demonstration alongside four generated climbs"><source media="(max-width: 740px)" src="assets/mobile/ladder-references.mp4" type="video/mp4"><source src="assets/ladder-references.mp4" type="video/mp4"></video>
+        </figure>
+        <figure class="boot-row">
+          <figcaption><b>Hurdles</b><span>Longer courses that need more contacts</span></figcaption>
+          <video data-preview  poster="assets/hurdle-references.jpg" width="1964" height="480" playsinline muted loop controls preload="none" aria-label="A demonstrated hurdle crossing and four generated hurdle courses"><source media="(max-width: 740px)" src="assets/mobile/hurdle-references.mp4" type="video/mp4"><source src="assets/hurdle-references.mp4" type="video/mp4"></video>
+        </figure>
+        <figure class="boot-row">
+          <figcaption><b>Windows</b><span>New opening shapes and sill heights</span></figcaption>
+          <video data-preview  poster="assets/window-references.jpg" width="1964" height="480" playsinline muted loop controls preload="none" aria-label="One window demonstration and four openings of different shapes"><source media="(max-width: 740px)" src="assets/mobile/window-references.mp4" type="video/mp4"><source src="assets/window-references.mp4" type="video/mp4"></video>
+        </figure>
+      </div>
+    </section>
+
+    <section id="method" class="band">
+      <h2>How PACT works</h2>
+      <div class="pair paths">
+        <figure>
+          <video id="stages" data-preview src="assets/method-run.mp4" poster="assets/method-run.jpg" width="880" height="944" playsinline muted loop controls preload="none" aria-label="PACT on a new ladder: contacts are planned, paths are traced between them, then time is assigned and the whole-body motion is solved. The third step plays at double speed."></video>
+        </figure>
+        <ol class="steps">
+          <li data-from="0"><button type="button" data-step="0"><b>Contact planning</b></button><p>PACT repeats and joins short demonstrated contact sequences, then optimizes where each hand and foot touches the new scene.</p></li>
+          <li data-from="4.3"><button type="button" data-step="4.3"><b>Path prediction</b></button><p>A learned direction field uses the nearby geometry to trace the paths of the hands, feet and pelvis between contacts.</p></li>
+          <li data-from="9.65"><button type="button" data-step="9.65"><b>Time assignment and IK</b></button><p>PACT sets the timing of hand and foot targets from the contact plan and path lengths. Whole-body inverse kinematics then solves for the robot’s pose at each time step. <small>(shown at 2×)</small></p></li>
+        </ol>
+      </div>
+      <figure id="pipeline">
+        <a class="diagram card" href="assets/overview.png">
+          <img src="assets/overview.png" width="2580" height="969" loading="lazy" alt="PACT pipeline. Demonstrations, labeled scenes and contact rules guide contact planning, path prediction, time assignment and inverse kinematics. A teacher tracks the generated motions and trains a student policy. Open the full diagram.">
+        </a>
+        <figcaption>None of the demonstrations include this A-frame ladder. A teacher learns to track the generated motions in simulation, then trains a student policy that runs on the robot without a reference. Select the diagram to enlarge it.</figcaption>
+      </figure>
+    </section>
+
+    <section id="experiments">
+      <h2>From generated motions to a real robot</h2>
+      <p id="setup">We trained <b>one policy per task</b> in simulation and ran each on a Unitree G1 without a reference motion. The policies use onboard stereo depth, proprioception and an operator’s walk/stop command. On ladders, the operator also signals when to switch from climbing up to climbing down.</p>
+      <p>The robot completed <b>five out of five trials</b> on each of three test layouts. It crossed three hurdles, stepped through a window and climbed to the third rung of a ladder before returning to the floor. The videos also show other layouts, including a four-hurdle course.</p>
+
+      <article id="hurdle-courses">
+        <h3>Hurdles</h3>
+        <div class="pair">
+          <figure>
+            <video data-preview  poster="assets/hurdle-outbound-run.jpg" width="1536" height="864" playsinline muted loop controls preload="none" aria-label="The G1 crosses four boxes from left to right at normal speed with its onboard depth map in the upper right"><source media="(max-width: 740px)" src="assets/mobile/hurdle-outbound-run.mp4" type="video/mp4"><source src="assets/hurdle-outbound-run.mp4" type="video/mp4"></video>
+            <figcaption><b>Outbound.</b> The robot crosses four boxes.</figcaption>
+          </figure>
+          <figure>
+            <video data-preview  poster="assets/hurdle-inbound-run.jpg" width="1536" height="864" playsinline muted loop controls preload="none" aria-label="After the boxes are rearranged, the G1 returns from right to left at normal speed"><source media="(max-width: 740px)" src="assets/mobile/hurdle-inbound-run.mp4" type="video/mp4"><source src="assets/hurdle-inbound-run.mp4" type="video/mp4"></video>
+            <figcaption><b>Return.</b> The operator has rearranged the boxes.</figcaption>
+          </figure>
+        </div>
+        <p class="note">The robot moves at normal speed. In the onboard depth map, yellow indicates nearby surfaces and dark purple indicates distant ones.</p>
+        <figure class="wide-trial variations">
+          <video data-preview  poster="assets/hurdle-grid.jpg" width="1920" height="964" playsinline muted loop controls preload="none" aria-label="Four runs using the same policy on hurdle courses with different box orders and spacing"><source media="(max-width: 740px)" src="assets/mobile/hurdle-grid.mp4" type="video/mp4"><source src="assets/hurdle-grid.mp4" type="video/mp4"></video>
+          <figcaption>The same policy with other box orders and spacings.</figcaption>
+        </figure>
+      </article>
+
+      <article id="ladder-climbing">
+        <h3>Ladders</h3>
+        <figure class="wide-trial">
+          <video data-preview data-setup="rails" poster="assets/ladder-rails.jpg" width="1920" height="964" playsinline muted loop controls preload="none"
+                 aria-label="Blue bars show equal rung widths on the parallel ladder. Pink bars show the tapered ladder’s rungs narrowing toward the top. The G1 climbs up and down both at normal speed, with head and belly depth views.">
+            <source media="(max-width: 740px) and (orientation: portrait)" src="assets/mobile/ladder-rails.mp4" data-poster="assets/mobile/ladder-rails.jpg" type="video/mp4">
+            <source src="assets/ladder-rails.mp4" type="video/mp4">
+          </video>
+          <figcaption>The same policy climbs both ladders. On the tapered ladder, the rungs get narrower toward the top.</figcaption>
+        </figure>
+      </article>
+
+      <article id="window-traversal">
+        <h3>Windows</h3>
+        <figure class="wide-trial window-trials">
+          <div class="trial-labels" role="group" aria-label="Enlarge a window trial">
+            <button type="button" data-trial="original" aria-haspopup="dialog" disabled>Original sill</button>
+            <button type="button" data-trial="raised" aria-haspopup="dialog" disabled>Raised sill</button>
+            <button type="button" data-trial="sloped" aria-haspopup="dialog" disabled>Sloped corners</button>
+          </div>
+          <video data-preview  poster="assets/window-trials-run.jpg" width="1920" height="1016" playsinline muted loop controls preload="none" aria-label="Three window crossings played together at normal speed: original sill, raised sill and sloped corners, each with its own depth map"><source media="(max-width: 740px)" src="assets/mobile/window-trials-run.mp4" type="video/mp4"><source src="assets/window-trials-run.mp4" type="video/mp4"></video>
+          <dialog aria-labelledby="trial-title">
+            <form method="dialog">
+              <h3 id="trial-title"></h3>
+              <button type="submit" autofocus>Close</button>
+            </form>
+            <video width="624" height="936" controls muted loop playsinline preload="auto" aria-labelledby="trial-title"></video>
+          </dialog>
+          <figcaption>The same policy on three window shapes.</figcaption>
+        </figure>
+        <figure class="wide-trial smaller">
+          <video data-preview  poster="assets/trailing-leg.jpg" width="1920" height="1080" playsinline muted loop controls preload="none" aria-label="Synchronized slow-motion replay of the trailing leg clearing the original flat sill and a sloped corner"><source media="(max-width: 740px)" src="assets/mobile/trailing-leg.mp4" type="video/mp4"><source src="assets/trailing-leg.mp4" type="video/mp4"></video>
+          <figcaption>Synchronized slow-motion replay of the trailing leg. Cyan marks the flat sill, pink the sloped corners.</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <section id="results" class="band">
+      <h2>Policies generalize to unseen scenes</h2>
+      <p>All four methods start from the same ten demonstrations, totaling 2.4 minutes. <b>PACT</b> plans contacts for each new scene and generates 60 hurdle references from six demonstrations, 60 window references from one and 90 ladder references from three.</p>
+      <p><b>Demo-only</b> uses the original demonstrations. <b>MGMT</b> learns to generate whole-body motions given PACT’s planned contacts. <b>OmniRetarget</b> adapts each demonstration while keeping its contact sequence. We train a student policy for each method and task, then test it on unseen layouts.</p>
+      <div class="table-wrap">
+      <table class="scores">
+        <caption>Success rate (%) on unseen layouts in simulation<small>Mean ± standard deviation across three training seeds. Bold marks the highest mean in each test.</small></caption>
+        <thead><tr><th scope="col">Method</th><th scope="col">Hurdles<small>Length (1–6)</small></th><th scope="col">Hurdles<small>Height/gap</small></th><th scope="col">Windows</th><th scope="col">Ladders</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Demo-only</th><td>8.0 <small>± 1.1</small></td><td>10.3 <small>± 3.8</small></td><td>13.4 <small>± 12.1</small></td><td>8.0 <small>± 1.3</small></td></tr>
+          <tr><th scope="row">MGMT</th><td>10.5 <small>± 5.0</small></td><td>1.2 <small>± 1.5</small></td><td class="best">98.7 <small>± 0.3</small></td><td>0.7 <small>± 0.6</small></td></tr>
+          <tr><th scope="row">Omni<wbr>Retarget</th><td>35.5 <small>± 7.9</small></td><td>68.8 <small>± 2.7</small></td><td>95.5 <small>± 5.2</small></td><td>44.4 <small>± 3.4</small></td></tr>
+          <tr class="ours"><th scope="row">PACT</th><td class="best">98.8 <small>± 0.6</small></td><td class="best">99.0 <small>± 0.3</small></td><td>98.2 <small>± 1.1</small></td><td class="best">73.0 <small>± 6.0</small></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">PACT leads on ladders and in both hurdle tests, which vary course length or the height and spacing of two hurdles. On windows with different openings and sills, MGMT, PACT and OmniRetarget all exceed 95%.</p>
+
+      <article id="hurdle-results">
+        <h3>Crossing wider gaps and longer hurdle courses</h3>
+        <p>The demonstrations show at most two hurdles, about 40 cm apart. As the gap widens, PACT adds steps. It typically takes two steps between hurdles at 40 cm, three at 60 cm and four from 75 to 110 cm. PACT completes <b>at least 98.7%</b> of two-hurdle trials at each of the 15 tested gaps.</p>
+        <p>On six-hurdle courses, PACT clears all six in <b>98.6% of trials</b>. OmniRetarget clears the second hurdle in 63.2% of trials, the third in 21.3% and all six in 8.9%.</p>
+        <div class="evidence">
+          <figure>
+            <video data-preview  poster="assets/hurdle-trials.jpg" width="1920" height="1080" playsinline muted loop controls preload="none" aria-label="Five overlaid simulated trials each for OmniRetarget, above, and PACT, below"><source media="(max-width: 740px)" src="assets/mobile/hurdle-trials.mp4" type="video/mp4"><source src="assets/hurdle-trials.mp4" type="video/mp4"></video>
+            <figcaption>Five simulated trials per method on a five-hurdle course, one color per trial. OmniRetarget is above and PACT is below.</figcaption>
+          </figure>
+          <figure>
+            <div class="legend" id="curve-legend"></div>
+            <div class="curves"><div id="gap"></div><div id="progress"></div></div>
+            <noscript><img src="assets/hurdle-results.png" alt="PACT completes at least 98.7% of two-hurdle trials at every gap. OmniRetarget drops from 95.9% at 40 cm to 17.5% at 90 cm and recovers to 68.0% at 110 cm. PACT clears all six hurdles in 98.6% of trials and OmniRetarget in 8.9%."></noscript>
+            <figcaption>Lines show the mean across three training seeds. Colored bands span the lowest to highest seed result. Gray marks the gaps and course lengths in the demonstrations.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article id="ladder-results">
+        <h3>Climbing ladders with new slopes and rung spacings</h3>
+        <p>All three demonstrations use 22 cm rung spacing. We tested 72 combinations of slope and spacing. On ladders inclined at <b>75° or steeper</b>, PACT succeeds in <b>79.5%</b> of trials, compared with 29.9% for OmniRetarget.</p>
+        <figure class="ladder-video">
+          <video data-preview  poster="assets/ladder-comparison.jpg" width="1800" height="900" playsinline muted loop controls preload="none" aria-label="Reference motions from MGMT, OmniRetarget and PACT on the same vertical ladder"><source media="(max-width: 740px)" src="assets/mobile/ladder-comparison.mp4" type="video/mp4"><source src="assets/ladder-comparison.mp4" type="video/mp4"></video>
+          <figcaption>Reference motions for the same ladder. Watch where the feet land relative to the orange rung.</figcaption>
+        </figure>
+        <figure class="heat-figure">
+          <div id="heat"></div>
+          <noscript><img src="assets/ladder-results.png" alt="Mean ladder success rates by slope and rung spacing. PACT averages 73.0%, OmniRetarget 44.4%, Demo-only 8.0% and MGMT 0.7%."></noscript>
+          <figcaption>Each cell shows the mean success rate (%) over 20 ladders and three training seeds, rounded to the nearest percent. The robot must hold both feet on the third rung and finish standing on the floor.</figcaption>
+        </figure>
+      </article>
+
+      <article id="time">
+        <h3>Why we assign timing afterwards</h3>
+        <div class="pair timing-study">
+          <figure>
+            <video data-preview src="assets/five-paths.mp4" poster="assets/five-paths.jpg" width="1360" height="766" playsinline muted loop controls preload="none" aria-label="Direct model failure. The predicted pelvis advances while a blue foot target lags behind, beyond the reach of the leg."></video>
+            <figcaption>The direct model’s pelvis moves ahead, and the leg can no longer reach the blue foot target.</figcaption>
+          </figure>
+          <div>
+            <p>A longer path may need more time, and an added step has no demonstrated duration. A <b>direct model</b> uses recent motion, scene geometry and planned contacts to predict the next positions of the pelvis, hands and feet. It learns paths and timing together. Given the same contact plans, PACT predicts paths first and then assigns durations based on path length.</p>
+            <table>
+              <caption>Successful references on training scenes</caption>
+              <thead><tr><th scope="col">Method</th><th scope="col">Hurdles</th><th scope="col">Ladders</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Direct model</th><td>15 of 60</td><td>33 of 90</td></tr>
+                <tr><th scope="row">PACT</th><td>60 of 60</td><td>90 of 90</td></tr>
+              </tbody>
+            </table>
+            <p class="note">This test includes climbs up to the ninth rung.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="video" class="dark">
+      <h2>Supplementary video</h2>
+      <video id="film" controls playsinline preload="none" poster="assets/film.jpg" src="assets/film.mp4" width="1920" height="1080" aria-label="PACT supplementary video, 3 minutes, with on-screen captions"></video>
+      <nav aria-label="Video chapters" hidden>
+        <button data-time="0">00:00 Method</button>
+        <button data-time="80.734">01:20 Hurdles</button>
+        <button data-time="115.734">01:55 Windows</button>
+        <button data-time="142.234">02:22 Ladders</button>
+      </nav>
+    </section>
+  </main>
+  <footer>PACT &nbsp;·&nbsp; Huge Lab &nbsp;·&nbsp; <a href="#top">Back to top</a></footer>
+</body>
+</html>
