@@ -336,7 +336,6 @@ section { scroll-margin-top: 3.2rem; }
 
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-top: 1.2rem; }
 .links > * { border-radius: 99px; padding: .45rem 1.15rem; font-size: .96rem; font-weight: 560; background: var(--pact-ink); color: white; }
-.links button:disabled { background: #eef1f4; color: var(--muted); cursor: default; }
 .links a:hover { text-decoration: none; background: #00524a; }
 
 .demo-ink { color: #b4540f; } .new-ink { color: #2f6cb3; }
@@ -439,15 +438,10 @@ main > .dark { --bg: #0e141b; max-width: none; }
 @media (max-width: 520px) {
   .authors { font-size: clamp(1rem, 4.1vw, 1.05rem); column-gap: .75rem; }
   .links { gap: .45rem; }
-  .links > * { font-size: .85rem; padding: .55rem clamp(.45rem, 10vw - 2rem, 1rem); }
+  .links > * { font-size: .85rem; padding: .675rem clamp(.375rem, 10vw - 1.625rem, 1rem); }
   .curves { grid-template-columns: 1fr; gap: 1.2rem; }
   .scores :is(th, td) { padding-inline: .16rem; }
   .scores thead th { font-size: .73rem; }
-}
-@media (max-width: 385px) {
-  .links { display: grid; grid-template-columns: auto auto; }
-  .links button { grid-column: 1 / -1; justify-self: center; }
-  .links > * { padding-inline: 1rem; }
 }
 @media (max-width: 360px) {
   .menu > div { padding-inline: 2.5%; gap: .375rem; font-size: .8rem; }
