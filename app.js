@@ -174,6 +174,31 @@ for (const button of document.querySelectorAll('[data-step]')) {
   });
 }
 
+const copyBibtex = document.querySelector('#copy-bibtex');
+const citation = document.querySelector('#bibtex code');
+const copyHelp = document.querySelector('#copy-help');
+let copyReset;
+copyBibtex.hidden = false;
+copyBibtex.addEventListener('click', async () => {
+  const label = copyBibtex.querySelector('span');
+  clearTimeout(copyReset);
+  copyHelp.textContent = '';
+  try {
+    await navigator.clipboard.writeText(citation.textContent);
+    copyBibtex.classList.add('copied');
+    label.textContent = 'Copied ✓';
+  } catch {
+    // Plain HTTP previews and restricted browsers can block clipboard access.
+    window.getSelection().selectAllChildren(citation);
+    copyHelp.textContent = 'Citation selected. Use your device’s Copy command.';
+  }
+  copyReset = setTimeout(() => {
+    label.textContent = 'Copy';
+    copyBibtex.classList.remove('copied');
+    copyHelp.textContent = '';
+  }, copyHelp.textContent ? 5000 : 2000);
+});
+
 // Mark the current section in the menu.
 const menuLinks = [...document.querySelectorAll('.menu a:not(.home)')];
 function markSection() {

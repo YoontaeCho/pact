@@ -233,6 +233,41 @@ nav {
   font-variant-numeric: tabular-nums;
 }
 nav button { min-height: 2.75rem; }
+#bibtex { max-width: var(--measure); margin-inline: auto; }
+.citation {
+  padding: 1.5rem clamp(.875rem, 3vw, 1.75rem);
+  background: #f3f6f8;
+  border-radius: 10px;
+  color: var(--ink);
+}
+.citation pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: clamp(.8125rem, 2vw, .9375rem)/1.7 ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  letter-spacing: normal;
+}
+.citation code { font: inherit; }
+#copy-bibtex {
+  float: right;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  margin: -.625rem 0 0 .6rem;
+  min-width: 5.6rem;
+  min-height: 2.5rem;
+  border: 1px solid #d5dfe3;
+  border-radius: 8px;
+  background: white;
+  color: var(--pact-ink);
+  font-size: .875rem;
+  font-weight: 560;
+}
+#copy-bibtex:hover { border-color: var(--pact); }
+#copy-bibtex.copied { background: #e9f5f3; border-color: #c4e7e1; }
+#copy-bibtex.copied svg { display: none; }
+#copy-help:not(:empty) { margin-top: .75rem; color: var(--muted); font-size: .9rem; }
 footer { padding: 3.5rem 0 2rem; font-size: .9rem; text-align: center; color: var(--muted); }
 
 @media (max-width: 900px) {
@@ -262,6 +297,16 @@ footer { padding: 3.5rem 0 2rem; font-size: .9rem; text-align: center; color: va
 @media (max-width: 740px) {
   body { font-size: 1rem; }
   main, footer { width: min(90%,36rem); }
+  /* Reflow long fields while preserving the BibTeX source for copying. */
+  .citation code span {
+    display: inline-block;
+    width: 100%;
+    vertical-align: top;
+    padding-left: 4ch;
+    text-indent: -2ch;
+    white-space: normal;
+    text-wrap: pretty;
+  }
   /* Above the video on portrait displays, extend its dark ceiling behind the title. */
   header { height: calc(56.25vw + var(--extra)); --extra: clamp(4.75rem, 9rem - 13vw, 6.4rem); }
   #panorama { top: auto; height: auto; aspect-ratio: 16/9; }
