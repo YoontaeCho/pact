@@ -165,6 +165,11 @@ figcaption {
   max-height: 82svh;
   margin-inline: auto;
 }
+/* Reserve the portrait player's height so loading it doesn't push the Windows link off screen. */
+#ladder-climbing video[poster^="assets/mobile/"]:not(:fullscreen) {
+  width: min(100%, 82svh * 768 / 1560);
+  aspect-ratio: 768 / 1560;
+}
 .window-trials dialog {
   width: min(94vw, 30rem, 58svh);
   max-width: 100%;
