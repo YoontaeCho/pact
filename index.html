@@ -143,7 +143,11 @@
             <button type="button" data-trial="raised" aria-haspopup="dialog" disabled>Raised sill</button>
             <button type="button" data-trial="sloped" aria-haspopup="dialog" disabled>Sloped corners</button>
           </div>
-          <video data-preview  poster="assets/window-trials-run.jpg" width="1920" height="1016" playsinline muted loop controls preload="none" aria-label="Three window crossings played together at normal speed: original sill, raised sill and sloped corners, each with its own depth map"><source media="(max-width: 740px)" src="assets/mobile/window-trials-run.mp4" type="video/mp4"><source src="assets/window-trials-run.mp4" type="video/mp4"></video>
+          <video data-preview data-setup poster="assets/window-trials.jpg" width="1920" height="1016" playsinline muted loop controls preload="none"
+                 aria-label="The original sill stays in view while an operator raises the sill in the middle panel and adds sloped corners on the right. Setup plays at 4× speed. All three crossings then play together at normal speed with onboard depth maps.">
+            <source media="(max-width: 740px)" src="assets/mobile/window-trials.mp4" type="video/mp4">
+            <source src="assets/window-trials.mp4" type="video/mp4">
+          </video>
           <dialog aria-labelledby="trial-title">
             <form method="dialog">
               <h3 id="trial-title"></h3>

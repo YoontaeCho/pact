@@ -136,7 +136,7 @@ if (typeof trialDialog.showModal === 'function') {
       trialDialog.showModal();
       updatePreviews();
       // All three full-resolution crops use the same timeline as the group.
-      detail.src = 'assets/mobile/' + button.dataset.trial + '-run.mp4';
+      detail.src = 'assets/mobile/' + button.dataset.trial + '.mp4';
       detail.currentTime = group.currentTime;
       if (playing) detail.play().catch(() => detail.focus());
     });
